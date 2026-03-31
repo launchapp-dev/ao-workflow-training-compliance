@@ -1,0 +1,35 @@
+default_workflow_ref: daily-compliance-check
+
+workflows:
+  - id: daily-compliance-check
+    name: "Daily Compliance Check"
+    description: "Scans all employees, updates compliance status, sends escalating reminders, certifies completions, and refreshes the compliance dashboard"
+    phases:
+      - sync-assignments
+      - check-deadlines
+      - track-progress
+      - assess-compliance:
+          on_verdict:
+            all-clear:
+              target: certify-completions
+            escalate:
+              target: send-reminders
+            critical:
+              target: send-reminders
+      - send-reminders
+      - certify-completions
+      - generate-dashboard
+
+  - id: monthly-regulatory-report
+    name: "Monthly Regulatory Report"
+    description: "Generates formal OSHA, HIPAA, and SOX compliance reports with rework loop for quality assurance"
+    phases:
+      - calc-completion-stats
+      - generate-reports
+      - review-reports:
+          on_verdict:
+            rework:
+              target: generate-reports
+            fail:
+              target: calc-completion-stats
+          max_rework_attempts: 2

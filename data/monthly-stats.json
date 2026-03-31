@@ -1,0 +1,63 @@
+{
+  "report_month": "2026-03",
+  "generated_at": "2026-03-31T13:38:11.648710Z",
+  "overall": {
+    "total_employees": 10,
+    "total_required_assignments": 18,
+    "certified_assignments": 0,
+    "org_completion_pct": 0.0,
+    "monthly_completions_count": 5
+  },
+  "departments": [
+    {
+      "department": "clinical",
+      "employee_count": 4,
+      "total_assignments": 10,
+      "certified": 0,
+      "completion_pct": 0.0,
+      "monthly_completions": 3
+    },
+    {
+      "department": "finance",
+      "employee_count": 2,
+      "total_assignments": 4,
+      "certified": 0,
+      "completion_pct": 0.0,
+      "monthly_completions": 0
+    },
+    {
+      "department": "engineering",
+      "employee_count": 1,
+      "total_assignments": 0,
+      "certified": 0,
+      "completion_pct": 0.0,
+      "monthly_completions": 2
+    },
+    {
+      "department": "operations",
+      "employee_count": 2,
+      "total_assignments": 4,
+      "certified": 0,
+      "completion_pct": 0.0,
+      "monthly_completions": 0
+    }
+  ],
+  "top_completed_courses": [
+    {
+      "course_id": "hipaa-basics",
+      "completions_this_month": 2
+    },
+    {
+      "course_id": "hipaa-advanced",
+      "completions_this_month": 1
+    },
+    {
+      "course_id": "information-security-awareness",
+      "completions_this_month": 1
+    },
+    {
+      "course_id": "secure-coding-practices",
+      "completions_this_month": 1
+    }
+  ]
+}

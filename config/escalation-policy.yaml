@@ -1,0 +1,51 @@
+escalation:
+  cooldown_hours: 48  # Minimum hours between same-tier reminders for the same employee/course
+
+  tiers:
+    - level: 1
+      name: "Upcoming Deadline Reminder"
+      trigger_days_before_deadline: 7
+      action: remind
+      targets:
+        - employee
+      tone: friendly
+      subject_template: "Friendly reminder: {course_name} due in {days_remaining} days"
+
+    - level: 2
+      name: "Deadline Day Notice"
+      trigger_days_before_deadline: 0
+      action: remind
+      targets:
+        - employee
+        - manager
+      tone: urgent
+      subject_template: "Action required: {course_name} is due today"
+
+    - level: 3
+      name: "Manager Escalation"
+      trigger_days_after_deadline: 7
+      action: notify-manager
+      targets:
+        - employee
+        - manager
+        - hr
+      tone: formal
+      subject_template: "Compliance violation: {employee_name} — {course_name} is {days_overdue} days overdue"
+
+    - level: 4
+      name: "Executive Escalation & Access Review"
+      trigger_days_after_deadline: 30
+      action: block-access
+      targets:
+        - employee
+        - manager
+        - director
+        - hr
+        - compliance-officer
+      tone: critical
+      subject_template: "CRITICAL: Access restriction pending — {employee_name} {course_name} {days_overdue} days overdue"
+
+  high_risk_role_accelerated:
+    # For roles with risk_level: high (clinical, finance), escalate one tier faster
+    applies_to_roles: [nurse, physician, financial-analyst, accountant]
+    tier_adjustment: -1  # Advance one tier earlier (tier 2 triggers at 3 days instead of 0)

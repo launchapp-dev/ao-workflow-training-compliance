@@ -1,0 +1,148 @@
+courses:
+  hipaa-basics:
+    name: "HIPAA Fundamentals"
+    description: "Core HIPAA Privacy and Security Rule requirements for all staff handling PHI"
+    duration_minutes: 60
+    min_passing_score: 80
+    regulatory_framework: hipaa
+    regulations_ref: "45 CFR 164.530(b)"
+    valid_for_months: 12
+
+  hipaa-advanced:
+    name: "HIPAA Advanced Compliance"
+    description: "In-depth HIPAA compliance for clinical staff: breach notification, business associates, audit controls"
+    duration_minutes: 120
+    min_passing_score: 85
+    regulatory_framework: hipaa
+    regulations_ref: "45 CFR 164.308, 164.312"
+    valid_for_months: 12
+
+  osha-workplace-safety:
+    name: "OSHA Workplace Safety"
+    description: "General workplace safety under OSHA 29 CFR 1910 General Industry standards"
+    duration_minutes: 90
+    min_passing_score: 75
+    regulatory_framework: osha
+    regulations_ref: "29 CFR 1910.132"
+    valid_for_months: 12
+
+  bloodborne-pathogens:
+    name: "Bloodborne Pathogens Training"
+    description: "OSHA Bloodborne Pathogens Standard — exposure control, PPE, post-exposure procedures"
+    duration_minutes: 60
+    min_passing_score: 80
+    regulatory_framework: osha
+    regulations_ref: "29 CFR 1910.1030"
+    valid_for_months: 12
+
+  patient-privacy-rights:
+    name: "Patient Privacy Rights"
+    description: "Patient rights under HIPAA: access, amendment, accounting of disclosures"
+    duration_minutes: 45
+    min_passing_score: 80
+    regulatory_framework: hipaa
+    regulations_ref: "45 CFR 164.520-524"
+    valid_for_months: 12
+
+  clinical-documentation:
+    name: "Clinical Documentation Standards"
+    description: "Best practices for medical record documentation and legal requirements"
+    duration_minutes: 90
+    min_passing_score: 80
+    regulatory_framework: hipaa
+    regulations_ref: "45 CFR 164.530"
+    valid_for_months: 12
+
+  sox-compliance:
+    name: "Sarbanes-Oxley Compliance"
+    description: "SOX Section 302/404 requirements, internal controls, financial reporting accuracy"
+    duration_minutes: 120
+    min_passing_score: 85
+    regulatory_framework: sox
+    regulations_ref: "SOX Section 302, 404"
+    valid_for_months: 12
+
+  insider-trading-prevention:
+    name: "Insider Trading Prevention"
+    description: "Securities law, material non-public information, blackout periods, reporting obligations"
+    duration_minutes: 60
+    min_passing_score: 85
+    regulatory_framework: sox
+    regulations_ref: "SEC Rule 10b-5"
+    valid_for_months: 12
+
+  financial-fraud-awareness:
+    name: "Financial Fraud Awareness"
+    description: "Recognizing and reporting financial fraud, whistleblower protections"
+    duration_minutes: 60
+    min_passing_score: 80
+    regulatory_framework: sox
+    regulations_ref: "SOX Section 806"
+    valid_for_months: 12
+
+  data-privacy-fundamentals:
+    name: "Data Privacy Fundamentals"
+    description: "GDPR, CCPA, and general data privacy principles for all staff handling personal data"
+    duration_minutes: 60
+    min_passing_score: 75
+    regulatory_framework: general
+    valid_for_months: 12
+
+  forklift-safety:
+    name: "Powered Industrial Truck (Forklift) Safety"
+    description: "OSHA forklift operator certification: pre-operation inspection, load handling, pedestrian safety"
+    duration_minutes: 240
+    min_passing_score: 90
+    regulatory_framework: osha
+    regulations_ref: "29 CFR 1910.178"
+    valid_for_months: 36
+
+  hazmat-handling:
+    name: "Hazardous Materials Handling"
+    description: "OSHA Hazard Communication Standard, SDS, PPE requirements for chemical handling"
+    duration_minutes: 90
+    min_passing_score: 80
+    regulatory_framework: osha
+    regulations_ref: "29 CFR 1910.1200"
+    valid_for_months: 12
+
+  emergency-procedures:
+    name: "Emergency Action Plan"
+    description: "Facility emergency procedures, evacuation routes, fire safety, first aid basics"
+    duration_minutes: 30
+    min_passing_score: 75
+    regulatory_framework: osha
+    regulations_ref: "29 CFR 1910.38"
+    valid_for_months: 12
+
+  harassment-prevention:
+    name: "Harassment and Discrimination Prevention"
+    description: "Workplace harassment, discrimination, reporting procedures, manager responsibilities"
+    duration_minutes: 60
+    min_passing_score: 80
+    regulatory_framework: general
+    valid_for_months: 12
+
+  secure-coding-practices:
+    name: "Secure Coding Practices"
+    description: "OWASP Top 10, secure SDLC, vulnerability management, code review requirements"
+    duration_minutes: 120
+    min_passing_score: 80
+    regulatory_framework: general
+    valid_for_months: 12
+
+  information-security-awareness:
+    name: "Information Security Awareness"
+    description: "Phishing, social engineering, password hygiene, incident reporting"
+    duration_minutes: 45
+    min_passing_score: 75
+    regulatory_framework: general
+    valid_for_months: 12
+
+  employment-law-basics:
+    name: "Employment Law Basics"
+    description: "FLSA, ADA, FMLA, EEO — HR staff legal requirements and obligations"
+    duration_minutes: 90
+    min_passing_score: 80
+    regulatory_framework: general
+    valid_for_months: 12

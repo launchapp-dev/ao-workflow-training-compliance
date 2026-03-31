@@ -1,0 +1,164 @@
+[
+  {
+    "id": "ASGN-001",
+    "employee_id": "EMP-001",
+    "course_id": "hipaa-basics",
+    "due_date": "2026-04-15",
+    "status": "pending",
+    "assigned_date": "2026-03-16",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-002",
+    "employee_id": "EMP-001",
+    "course_id": "hipaa-advanced",
+    "due_date": "2026-02-28",
+    "status": "pending",
+    "assigned_date": "2025-03-01",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-003",
+    "employee_id": "EMP-001",
+    "course_id": "osha-workplace-safety",
+    "due_date": "2026-03-15",
+    "status": "pending",
+    "assigned_date": "2025-03-16",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-004",
+    "employee_id": "EMP-001",
+    "course_id": "bloodborne-pathogens",
+    "due_date": "2026-04-30",
+    "status": "pending",
+    "assigned_date": "2025-05-01",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-005",
+    "employee_id": "EMP-001",
+    "course_id": "patient-privacy-rights",
+    "due_date": "2026-05-10",
+    "status": "pending",
+    "assigned_date": "2025-05-11",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-006",
+    "employee_id": "EMP-002",
+    "course_id": "hipaa-basics",
+    "due_date": "2026-02-08",
+    "status": "pending",
+    "assigned_date": "2025-02-09",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-007",
+    "employee_id": "EMP-002",
+    "course_id": "hipaa-advanced",
+    "due_date": "2026-02-08",
+    "status": "pending",
+    "assigned_date": "2025-02-09",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-008",
+    "employee_id": "EMP-002",
+    "course_id": "osha-workplace-safety",
+    "due_date": "2026-02-08",
+    "status": "pending",
+    "assigned_date": "2025-02-09",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-009",
+    "employee_id": "EMP-002",
+    "course_id": "bloodborne-pathogens",
+    "due_date": "2026-02-08",
+    "status": "pending",
+    "assigned_date": "2025-02-09",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-010",
+    "employee_id": "EMP-002",
+    "course_id": "patient-privacy-rights",
+    "due_date": "2026-02-08",
+    "status": "pending",
+    "assigned_date": "2025-02-09",
+    "role_at_assignment": "nurse"
+  },
+  {
+    "id": "ASGN-011",
+    "employee_id": "EMP-004",
+    "course_id": "sox-compliance",
+    "due_date": "2026-03-18",
+    "status": "pending",
+    "assigned_date": "2025-03-19",
+    "role_at_assignment": "financial-analyst"
+  },
+  {
+    "id": "ASGN-012",
+    "employee_id": "EMP-004",
+    "course_id": "insider-trading-prevention",
+    "due_date": "2026-03-18",
+    "status": "pending",
+    "assigned_date": "2025-03-19",
+    "role_at_assignment": "financial-analyst"
+  },
+  {
+    "id": "ASGN-013",
+    "employee_id": "EMP-004",
+    "course_id": "data-privacy-fundamentals",
+    "due_date": "2026-04-18",
+    "status": "pending",
+    "assigned_date": "2025-04-19",
+    "role_at_assignment": "financial-analyst"
+  },
+  {
+    "id": "ASGN-014",
+    "employee_id": "EMP-004",
+    "course_id": "financial-fraud-awareness",
+    "due_date": "2026-04-18",
+    "status": "pending",
+    "assigned_date": "2025-04-19",
+    "role_at_assignment": "financial-analyst"
+  },
+  {
+    "id": "ASGN-015",
+    "employee_id": "EMP-006",
+    "course_id": "osha-workplace-safety",
+    "due_date": "2025-10-03",
+    "status": "pending",
+    "assigned_date": "2025-04-04",
+    "role_at_assignment": "warehouse-worker"
+  },
+  {
+    "id": "ASGN-016",
+    "employee_id": "EMP-006",
+    "course_id": "forklift-safety",
+    "due_date": "2028-04-03",
+    "status": "pending",
+    "assigned_date": "2025-04-04",
+    "role_at_assignment": "warehouse-worker"
+  },
+  {
+    "id": "ASGN-017",
+    "employee_id": "EMP-006",
+    "course_id": "hazmat-handling",
+    "due_date": "2025-10-03",
+    "status": "pending",
+    "assigned_date": "2025-04-04",
+    "role_at_assignment": "warehouse-worker"
+  },
+  {
+    "id": "ASGN-018",
+    "employee_id": "EMP-006",
+    "course_id": "emergency-procedures",
+    "due_date": "2025-10-03",
+    "status": "pending",
+    "assigned_date": "2025-04-04",
+    "role_at_assignment": "warehouse-worker"
+  }
+]

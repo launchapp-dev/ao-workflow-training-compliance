@@ -1,0 +1,42 @@
+[
+  {
+    "id": "COMP-001",
+    "employee_id": "EMP-001",
+    "course_id": "hipaa-basics",
+    "completed_date": "2026-03-20",
+    "score": 92,
+    "certified_at": null
+  },
+  {
+    "id": "COMP-002",
+    "employee_id": "EMP-003",
+    "course_id": "hipaa-basics",
+    "completed_date": "2026-03-10",
+    "score": 95,
+    "certified_at": null
+  },
+  {
+    "id": "COMP-003",
+    "employee_id": "EMP-003",
+    "course_id": "hipaa-advanced",
+    "completed_date": "2026-03-12",
+    "score": 88,
+    "certified_at": null
+  },
+  {
+    "id": "COMP-004",
+    "employee_id": "EMP-008",
+    "course_id": "information-security-awareness",
+    "completed_date": "2026-03-25",
+    "score": 87,
+    "certified_at": null
+  },
+  {
+    "id": "COMP-005",
+    "employee_id": "EMP-008",
+    "course_id": "secure-coding-practices",
+    "completed_date": "2026-03-28",
+    "score": 91,
+    "certified_at": null
+  }
+]

@@ -1,0 +1,89 @@
+roles:
+  nurse:
+    department: clinical
+    required_courses:
+      - hipaa-basics
+      - hipaa-advanced
+      - osha-workplace-safety
+      - bloodborne-pathogens
+      - patient-privacy-rights
+    renewal_cycle_months: 12
+    initial_window_days: 30
+    risk_level: high
+
+  physician:
+    department: clinical
+    required_courses:
+      - hipaa-basics
+      - hipaa-advanced
+      - osha-workplace-safety
+      - bloodborne-pathogens
+      - patient-privacy-rights
+      - clinical-documentation
+    renewal_cycle_months: 12
+    initial_window_days: 14
+    risk_level: high
+
+  financial-analyst:
+    department: finance
+    required_courses:
+      - sox-compliance
+      - insider-trading-prevention
+      - data-privacy-fundamentals
+      - financial-fraud-awareness
+    renewal_cycle_months: 12
+    initial_window_days: 30
+    risk_level: high
+
+  accountant:
+    department: finance
+    required_courses:
+      - sox-compliance
+      - data-privacy-fundamentals
+      - financial-fraud-awareness
+    renewal_cycle_months: 12
+    initial_window_days: 30
+    risk_level: high
+
+  warehouse-worker:
+    department: operations
+    required_courses:
+      - osha-workplace-safety
+      - forklift-safety
+      - hazmat-handling
+      - emergency-procedures
+    renewal_cycle_months: 6
+    initial_window_days: 14
+    risk_level: medium
+
+  manager:
+    department: general
+    required_courses:
+      - osha-workplace-safety
+      - data-privacy-fundamentals
+      - harassment-prevention
+      - emergency-procedures
+    renewal_cycle_months: 12
+    initial_window_days: 45
+    risk_level: medium
+
+  software-engineer:
+    department: engineering
+    required_courses:
+      - data-privacy-fundamentals
+      - secure-coding-practices
+      - information-security-awareness
+    renewal_cycle_months: 12
+    initial_window_days: 60
+    risk_level: low
+
+  hr-specialist:
+    department: hr
+    required_courses:
+      - data-privacy-fundamentals
+      - harassment-prevention
+      - hipaa-basics
+      - employment-law-basics
+    renewal_cycle_months: 12
+    initial_window_days: 30
+    risk_level: medium

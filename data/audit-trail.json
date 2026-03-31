@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2026-03-01T08:00:00Z",
+    "action": "sync-assignments",
+    "summary": "Initial assignment sync — 18 assignments created for 10 employees across 4 departments",
+    "changes_count": 18,
+    "agent": "assignment-manager"
+  },
+  {
+    "timestamp": "2026-03-15T08:05:00Z",
+    "action": "track-progress",
+    "summary": "Progress check: 8 compliant, 1 at-risk, 1 non-compliant. Org completion rate: 62%",
+    "agent": "progress-tracker"
+  },
+  {
+    "timestamp": "2026-03-15T08:10:00Z",
+    "action": "assess-compliance",
+    "verdict": "escalate",
+    "summary": "2 employees require action: EMP-002 (tier 3 — 35 days overdue), EMP-006 (tier 4 — 163 days overdue)",
+    "agent": "compliance-assessor"
+  },
+  {
+    "timestamp": "2026-03-15T08:15:00Z",
+    "action": "send-reminders",
+    "summary": "3 reminders sent: EMP-002 tier 3 (manager+HR notified), EMP-006 tier 4 (director+compliance officer notified)",
+    "reminder_count": 3,
+    "agent": "reminder-composer"
+  }
+]

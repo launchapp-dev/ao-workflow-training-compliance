@@ -1,0 +1,10 @@
+schedules:
+  - id: daily-check
+    cron: "0 8 * * *"
+    workflow_ref: daily-compliance-check
+    enabled: true
+
+  - id: monthly-report
+    cron: "0 6 1 * *"
+    workflow_ref: monthly-regulatory-report
+    enabled: true

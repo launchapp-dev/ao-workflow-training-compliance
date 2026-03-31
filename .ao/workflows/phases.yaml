@@ -1,0 +1,235 @@
+phases:
+  sync-assignments:
+    mode: agent
+    agent: assignment-manager
+    directive: |
+      Sync course assignments for all employees.
+
+      Read config/roles.yaml, config/courses.yaml, and data/employees.json.
+      Compare against existing data/assignments.json (create it if absent).
+
+      For each employee:
+      - Determine required courses from their role definition
+      - Create new assignment records for any missing required courses
+      - Set due_date = today + initial_window_days from config/courses.yaml
+      - For role changes, add new courses; preserve completed historical courses
+      - Mark status as "pending" for all new assignments
+
+      Write updated data/assignments.json and append to data/audit-trail.json.
+      Output a summary: X new assignments created, Y updated, Z unchanged.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  check-deadlines:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/check-deadlines.sh"]
+      cwd_mode: project_root
+      timeout_secs: 30
+
+  track-progress:
+    mode: agent
+    agent: progress-tracker
+    directive: |
+      Calculate compliance progress for every employee in the organization.
+
+      Read data/assignments.json, data/completions.json, and data/deadline-status.json.
+
+      For each employee:
+      - Count: total_required, completed, certified, pending, overdue
+      - Compute completion_pct = (completed / total_required) * 100
+      - Assign status tag:
+        * "compliant" — all required courses complete with no overdue items
+        * "at-risk" — has courses due within 7 days not yet completed
+        * "non-compliant" — has courses past deadline
+
+      Aggregate department-level statistics.
+
+      Write data/compliance-status.json with full results.
+      Append progress-check entry to data/audit-trail.json.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  assess-compliance:
+    mode: agent
+    agent: compliance-assessor
+    directive: |
+      Analyze the compliance status and decide what escalation actions are needed.
+
+      Read data/compliance-status.json and config/escalation-policy.yaml.
+      Review data/audit-trail.json to check recent reminder history — avoid re-sending
+      the same tier reminder within the cooldown period defined in escalation-policy.yaml.
+
+      Use the sequential-thinking MCP to methodically work through each non-compliant
+      or at-risk employee, applying escalation tier logic.
+
+      Emit your decision as the final JSON output matching this contract:
+      {
+        "verdict": "all-clear" | "escalate" | "critical",
+        "reasoning": "...",
+        "escalation_actions": [...]
+      }
+
+      Save the decision JSON to data/escalation-decision.json for downstream phases.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reasoning, escalation_actions]
+
+  send-reminders:
+    mode: agent
+    agent: reminder-composer
+    directive: |
+      Send escalating compliance reminders based on the escalation decision.
+
+      Read data/escalation-decision.json for the list of escalation actions.
+      Read data/employees.json for employee and manager contact details.
+      Read config/escalation-policy.yaml for approved message templates.
+
+      For each action in escalation_actions:
+      - Draft the appropriate message for the tier level
+      - Write to data/reminders/<ISO-timestamp>-<employee_id>-tier<N>.json
+      - Include all required fields: employee_id, tier, sent_to, subject, body, created_at
+
+      After writing all reminders, append a consolidated reminder-batch entry
+      to data/audit-trail.json with count and tier breakdown.
+
+      Output: summary of X reminders sent across Y tiers.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  certify-completions:
+    mode: agent
+    agent: auditor
+    directive: |
+      Certify all newly completed courses that have not yet been certified.
+
+      Read data/completions.json — find entries where certified_at is null or missing.
+      Cross-reference with data/assignments.json to validate each completion:
+      - Employee ID matches an active employee
+      - Course ID is in their required course list
+      - Completion date is within the valid window (not expired)
+      - Score meets the minimum passing threshold from config/courses.yaml (if applicable)
+
+      For each valid completion:
+      - Write certificate to output/certificates/<employee_id>-<course_id>-<YYYY-MM>.json
+      - Update the corresponding assignment in data/assignments.json: status → "certified", certified_at set
+      - Add certified_at field to the completion record in data/completions.json
+
+      Append all certifications to data/audit-trail.json.
+      Output: X courses certified, Y failed validation (with reasons).
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-dashboard:
+    mode: agent
+    agent: auditor
+    directive: |
+      Generate the organization-wide compliance dashboard.
+
+      Read data/compliance-status.json, data/assignments.json, data/completions.json,
+      and data/audit-trail.json.
+
+      Write output/dashboard.md with:
+      1. Header: "Training Compliance Dashboard — <today's date>"
+      2. Executive Summary: org-wide completion percentage, total employees, compliant/at-risk/non-compliant counts
+      3. Department Breakdown table: department, employees, completion%, non-compliant count
+      4. At-Risk Employees: table of employees with courses due within 7 days
+      5. Non-Compliant Employees: table with employee name, course, days overdue, escalation tier
+      6. Upcoming Deadlines: next 30 days
+      7. Recent Activity: last 10 entries from audit-trail.json
+
+      Append dashboard-generated entry to data/audit-trail.json.
+      Output: "Dashboard written to output/dashboard.md"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  calc-completion-stats:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/calc-completion.sh"]
+      cwd_mode: project_root
+      timeout_secs: 30
+
+  generate-reports:
+    mode: agent
+    agent: auditor
+    directive: |
+      Generate formal regulatory compliance reports for OSHA, HIPAA, and SOX.
+
+      Read:
+      - config/regulations.yaml — framework requirements, thresholds, required language
+      - data/monthly-stats.json — aggregated monthly completion statistics
+      - data/audit-trail.json — full action history for the reporting period
+      - output/certificates/ — all certified completion records
+
+      Use the sequential-thinking MCP to structure each report:
+      1. Identify which employees/courses fall under each framework
+      2. Calculate framework-specific compliance rates
+      3. Identify gaps and non-compliant individuals
+      4. Draft remediation timelines
+
+      Write three report files:
+      - output/reports/osha-report.md — Workplace safety training compliance
+        (OSHA 1904 recordkeeping, relevant standards)
+      - output/reports/hipaa-report.md — Privacy and security training compliance
+        (45 CFR 164.530(b) workforce training requirements)
+      - output/reports/sox-report.md — Financial controls training compliance
+        (SOX Section 404, internal controls over financial reporting)
+
+      Each report format:
+      ## [Framework] Training Compliance Report — [Month/Year]
+      ### Executive Summary
+      ### Compliance Statistics
+      ### Certified Completions
+      ### Non-Compliant Employees (if any)
+      ### Gap Analysis
+      ### Remediation Plan
+      ### Auditor Certification
+
+      Append report-generation entry to data/audit-trail.json.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  review-reports:
+    mode: agent
+    agent: compliance-assessor
+    directive: |
+      Review the generated regulatory reports for completeness, accuracy, and compliance
+      with the requirements defined in config/regulations.yaml.
+
+      Read:
+      - output/reports/osha-report.md
+      - output/reports/hipaa-report.md
+      - output/reports/sox-report.md
+      - config/regulations.yaml (to verify all required sections are present)
+      - data/compliance-status.json (to verify statistics match)
+
+      For each report, verify:
+      - All required sections are present (per regulations.yaml)
+      - Statistics match the underlying data (cross-check with compliance-status.json)
+      - Non-compliant employees are correctly identified
+      - Remediation timelines are realistic (30-90 days)
+      - Regulatory citations are accurate
+
+      Emit your decision as the final JSON output:
+      {
+        "verdict": "approve" | "rework" | "fail",
+        "reasoning": "overall assessment of report quality",
+        "issues": ["specific issue 1", "specific issue 2"]
+      }
+
+      "approve" — all reports are complete and accurate
+      "rework" — minor issues that can be fixed by regenerating
+      "fail" — fundamental data problems that require manual intervention
+    decision_contract:
+      required_fields: [verdict, reasoning, issues]

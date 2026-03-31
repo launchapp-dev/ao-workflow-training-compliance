@@ -1,0 +1,148 @@
+{
+  "generated_at": "2026-03-31T13:38:08.360617Z",
+  "as_of_date": "2026-03-31",
+  "summary": {
+    "within_7_days": 0,
+    "within_3_days": 0,
+    "overdue": 3,
+    "severely_overdue": 9
+  },
+  "items": [
+    {
+      "assignment_id": "ASGN-002",
+      "employee_id": "EMP-001",
+      "course_id": "hipaa-advanced",
+      "due_date": "2026-02-28",
+      "days_remaining": -31,
+      "flag": "severely_overdue"
+    },
+    {
+      "assignment_id": "ASGN-003",
+      "employee_id": "EMP-001",
+      "course_id": "osha-workplace-safety",
+      "due_date": "2026-03-15",
+      "days_remaining": -16,
+      "flag": "overdue"
+    },
+    {
+      "assignment_id": "ASGN-004",
+      "employee_id": "EMP-001",
+      "course_id": "bloodborne-pathogens",
+      "due_date": "2026-04-30",
+      "days_remaining": 30,
+      "flag": null
+    },
+    {
+      "assignment_id": "ASGN-005",
+      "employee_id": "EMP-001",
+      "course_id": "patient-privacy-rights",
+      "due_date": "2026-05-10",
+      "days_remaining": 40,
+      "flag": null
+    },
+    {
+      "assignment_id": "ASGN-006",
+      "employee_id": "EMP-002",
+      "course_id": "hipaa-basics",
+      "due_date": "2026-02-08",
+      "days_remaining": -51,
+      "flag": "severely_overdue"
+    },
+    {
+      "assignment_id": "ASGN-007",
+      "employee_id": "EMP-002",
+      "course_id": "hipaa-advanced",
+      "due_date": "2026-02-08",
+      "days_remaining": -51,
+      "flag": "severely_overdue"
+    },
+    {
+      "assignment_id": "ASGN-008",
+      "employee_id": "EMP-002",
+      "course_id": "osha-workplace-safety",
+      "due_date": "2026-02-08",
+      "days_remaining": -51,
+      "flag": "severely_overdue"
+    },
+    {
+      "assignment_id": "ASGN-009",
+      "employee_id": "EMP-002",
+      "course_id": "bloodborne-pathogens",
+      "due_date": "2026-02-08",
+      "days_remaining": -51,
+      "flag": "severely_overdue"
+    },
+    {
+      "assignment_id": "ASGN-010",
+      "employee_id": "EMP-002",
+      "course_id": "patient-privacy-rights",
+      "due_date": "2026-02-08",
+      "days_remaining": -51,
+      "flag": "severely_overdue"
+    },
+    {
+      "assignment_id": "ASGN-011",
+      "employee_id": "EMP-004",
+      "course_id": "sox-compliance",
+      "due_date": "2026-03-18",
+      "days_remaining": -13,
+      "flag": "overdue"
+    },
+    {
+      "assignment_id": "ASGN-012",
+      "employee_id": "EMP-004",
+      "course_id": "insider-trading-prevention",
+      "due_date": "2026-03-18",
+      "days_remaining": -13,
+      "flag": "overdue"
+    },
+    {
+      "assignment_id": "ASGN-013",
+      "employee_id": "EMP-004",
+      "course_id": "data-privacy-fundamentals",
+      "due_date": "2026-04-18",
+      "days_remaining": 18,
+      "flag": null
+    },
+    {
+      "assignment_id": "ASGN-014",
+      "employee_id": "EMP-004",
+      "course_id": "financial-fraud-awareness",
+      "due_date": "2026-04-18",
+      "days_remaining": 18,
+      "flag": null
+    },
+    {
+      "assignment_id": "ASGN-015",
+      "employee_id": "EMP-006",
+      "course_id": "osha-workplace-safety",
+      "due_date": "2025-10-03",
+      "days_remaining": -179,
+      "flag": "severely_overdue"
+    },
+    {
+      "assignment_id": "ASGN-016",
+      "employee_id": "EMP-006",
+      "course_id": "forklift-safety",
+      "due_date": "2028-04-03",
+      "days_remaining": 734,
+      "flag": null
+    },
+    {
+      "assignment_id": "ASGN-017",
+      "employee_id": "EMP-006",
+      "course_id": "hazmat-handling",
+      "due_date": "2025-10-03",
+      "days_remaining": -179,
+      "flag": "severely_overdue"
+    },
+    {
+      "assignment_id": "ASGN-018",
+      "employee_id": "EMP-006",
+      "course_id": "emergency-procedures",
+      "due_date": "2025-10-03",
+      "days_remaining": -179,
+      "flag": "severely_overdue"
+    }
+  ]
+}

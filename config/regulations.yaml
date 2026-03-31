@@ -1,0 +1,66 @@
+regulations:
+  hipaa:
+    name: "Health Insurance Portability and Accountability Act"
+    authority: "U.S. Department of Health and Human Services"
+    report_section: "Workforce Training and Awareness"
+    required_report_sections:
+      - executive_summary
+      - compliance_statistics
+      - certified_completions
+      - non_compliant_employees
+      - gap_analysis
+      - remediation_plan
+      - auditor_certification
+    minimum_compliance_threshold_pct: 95
+    applies_to_departments: [clinical, hr]
+    required_courses:
+      - hipaa-basics
+      - hipaa-advanced
+      - patient-privacy-rights
+    citation: "45 CFR 164.530(b) — A covered entity must train all members of its workforce on policies and procedures relevant to protected health information."
+    reporting_frequency: monthly
+    penalty_risk: "Up to $1.9M per violation category per year"
+
+  osha:
+    name: "Occupational Safety and Health Administration"
+    authority: "U.S. Department of Labor"
+    report_section: "Workplace Safety Training Records"
+    required_report_sections:
+      - executive_summary
+      - compliance_statistics
+      - certified_completions
+      - non_compliant_employees
+      - gap_analysis
+      - remediation_plan
+      - auditor_certification
+    minimum_compliance_threshold_pct: 100
+    applies_to_departments: [clinical, operations, all]
+    required_courses:
+      - osha-workplace-safety
+      - bloodborne-pathogens
+      - emergency-procedures
+    citation: "29 CFR 1910.132 — The employer shall assess the workplace to determine if hazards are present that necessitate the use of PPE and provide training."
+    reporting_frequency: annual
+    penalty_risk: "Up to $15,625 per serious violation, $156,259 per willful violation"
+
+  sox:
+    name: "Sarbanes-Oxley Act"
+    authority: "U.S. Securities and Exchange Commission"
+    report_section: "Internal Controls Training"
+    required_report_sections:
+      - executive_summary
+      - compliance_statistics
+      - certified_completions
+      - non_compliant_employees
+      - gap_analysis
+      - remediation_plan
+      - auditor_certification
+    minimum_compliance_threshold_pct: 100
+    applies_to_departments: [finance]
+    required_courses:
+      - sox-compliance
+      - insider-trading-prevention
+      - financial-fraud-awareness
+    citation: "SOX Section 404 — Management's annual report on internal control over financial reporting must include training completion records."
+    reporting_frequency: quarterly
+    penalty_risk: "Up to $5M fines and 20 years imprisonment for knowingly falsifying records"
